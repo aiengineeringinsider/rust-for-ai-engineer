@@ -2,9 +2,11 @@
 
 Companion code for the book **Rust for AI Engineers: Systems Programming, High-Performance AI Infrastructure, Production-Grade AI Engineering, and Interview Prep** by [AI Engineering Insider](https://aiengineeringinsider.com).
 
+**📘 The book is available now: [Get Rust for AI Engineers](https://shop.beacons.ai/aiengineeringinsider/01f9faeb-60a8-430b-8c99-5b8fa54773ea)**
+
 A Cargo workspace of 14 crates, one per lab, covering ownership patterns, performance engineering, async services, Python interop, ML in Rust, LLM inference, RAG and agents, GPU kernels, continuous batching, streaming data, and production operations. Every listing in the book that starts with `code/` is printed from these files.
 
-[![ci](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![ci](https://github.com/aiengineeringinsider/rust-for-ai-engineer/actions/workflows/ci.yml/badge.svg)](https://github.com/aiengineeringinsider/rust-for-ai-engineer/actions/workflows/ci.yml)
 
 ## Requirements
 
@@ -15,8 +17,8 @@ A Cargo workspace of 14 crates, one per lab, covering ownership patterns, perfor
 ## Quick start
 
 ```bash
-git clone <this-repo>
-cd <this-repo>/code
+git clone https://github.com/aiengineeringinsider/rust-for-ai-engineer.git
+cd rust-for-ai-engineer/code
 cargo test --workspace
 ```
 
@@ -71,9 +73,18 @@ cargo audit                                             # dependency advisories 
 
 `.github/workflows/ci.yml` runs formatting, Clippy, tests, and `cargo audit` on Rust 1.97.1, plus a separate MSRV job on Rust 1.95.
 
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+## Issues
+
+Found a bug in the code or an error in the book? Open an issue: <https://github.com/aiengineeringinsider/rust-for-ai-engineer/issues>.
+
 ## The book
 
 The book explains every crate in depth, with 75 senior interview questions and full answers, seven system design case studies, and a career guide with real job postings.
 
+- Get the book: <https://shop.beacons.ai/aiengineeringinsider/01f9faeb-60a8-430b-8c99-5b8fa54773ea>
 - Website: <https://aiengineeringinsider.com>
 - Newsletter: <https://aiengineeringinsider.substack.com/subscribe>
