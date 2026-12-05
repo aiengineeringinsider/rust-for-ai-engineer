@@ -77,5 +77,3 @@ The book explains every crate in depth, with 75 senior interview questions and f
 
 - Website: <https://aiengineeringinsider.com>
 - Newsletter: <https://aiengineeringinsider.substack.com/subscribe>
-# rust-for-ai-engineer
-# rust-for-ai-engineer
