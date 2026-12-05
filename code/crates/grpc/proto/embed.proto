@@ -1,0 +1,25 @@
+syntax = "proto3";
+package embed.v1;
+
+// Internal service: the HTTP gateway calls it; clients never do.
+service Embedder {
+  // One request, one response: a batch of texts in, one vector per text out.
+  rpc Embed(EmbedRequest) returns (EmbedResponse);
+  // Server streaming: one message per text, so large batches start returning early.
+  rpc EmbedStream(EmbedRequest) returns (stream Embedding);
+}
+
+message EmbedRequest {
+  string model = 1;
+  repeated string texts = 2;
+}
+
+message Embedding {
+  uint32 index = 1;
+  repeated float values = 2;
+}
+
+message EmbedResponse {
+  string model = 1;
+  repeated Embedding embeddings = 2;
+}

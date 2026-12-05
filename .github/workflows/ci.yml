@@ -1,0 +1,30 @@
+name: ci
+on: [push, pull_request]
+# The Cargo workspace lives in code/; run every step from there.
+defaults:
+  run:
+    working-directory: code
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Version comes from rust-toolchain.toml (1.97.1).
+      - uses: dtolnay/rust-toolchain@1.97.1
+        with: { components: "clippy, rustfmt" }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: code }
+      - run: cargo fmt --all --check
+      # Optional features are linted too, so they cannot rot unnoticed.
+      - run: cargo clippy --workspace --all-targets --features rag-agent/qdrant,streaming/kafka -- -D warnings
+      - run: cargo test --workspace
+      - run: cargo install cargo-audit --locked && cargo audit
+  msrv:
+    # Keeps the rust-version = "1.95" promise in Cargo.toml honest.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.95.0
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: code }
+      - run: cargo +1.95.0 check --workspace --all-targets

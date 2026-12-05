@@ -1,0 +1,9 @@
+[package]
+name = "ml-burn"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "Chapter 8: training a small network with Burn 0.22 (Flex CPU backend)"
+
+[dependencies]
+burn = { version = "0.22", features = ["flex", "autodiff"] }

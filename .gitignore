@@ -1,0 +1,26 @@
+# Only the companion code is published. Everything at the root is ignored
+# except this file, the repository README, the CI workflow, and code/.
+/*
+!/.gitignore
+!/README.md
+!/.github/
+!/code/
+
+# Inside code/: build output and local environments
+/code/target/
+/code/**/.venv/
+/code/**/__pycache__/
+/code/**/*.so
+/code/**/*.pyd
+/code/**/*.dylib
+/code/**/.pytest_cache/
+/code/**/*.egg-info/
+/code/**/*.gguf
+/code/**/*.safetensors
+/code/**/out/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,36 @@
+# GPU model-server pod: one replica per GPU, scheduled only on GPU nodes.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-engine
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: llm-engine }
+  template:
+    metadata:
+      labels: { app: llm-engine }
+    spec:
+      nodeSelector:
+        nvidia.com/gpu.present: "true"
+      tolerations:
+        - { key: nvidia.com/gpu, operator: Exists, effect: NoSchedule }
+      containers:
+        - name: engine
+          image: registry.example.com/llm-engine:1.0.0
+          resources:
+            limits:
+              nvidia.com/gpu: 1          # GPUs are requested via limits only
+              memory: 48Gi
+            requests:
+              cpu: "8"
+              memory: 48Gi
+          startupProbe:                  # weight loading can take minutes
+            httpGet: { path: /readyz, port: 8080 }
+            periodSeconds: 10
+            failureThreshold: 60
+          volumeMounts:
+            - { name: models, mountPath: /models, readOnly: true }
+      volumes:
+        - name: models
+          persistentVolumeClaim: { claimName: model-weights }

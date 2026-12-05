@@ -1,0 +1,14 @@
+# cargo-audit configuration for the companion workspace (reviewed 2026-12-04).
+#
+# The advisories below affect zip 0.6.6 and zstd-safe 5.0.2. Both appear in
+# Cargo.lock only through tch/torch-sys (an optional Burn backend that this
+# workspace does not enable). `cargo tree -i zip@0.6.6 --target all -e all`
+# prints nothing: the crates are never compiled into any binary here.
+# Re-check on every dependency update and delete entries that no longer apply.
+[advisories]
+ignore = [
+  "RUSTSEC-2026-0548", "RUSTSEC-2026-0545", "RUSTSEC-2026-0368",
+  "RUSTSEC-2026-0369", "RUSTSEC-2026-0367", "RUSTSEC-2026-0429",
+  "RUSTSEC-2026-0403",
+]
+informational_warnings = ["unmaintained", "unsound"]

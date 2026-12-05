@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inference-api
+  labels: { app: inference-api }
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  selector:
+    matchLabels: { app: inference-api }
+  template:
+    metadata:
+      labels: { app: inference-api }
+    spec:
+      terminationGracePeriodSeconds: 60   # longest stream must finish inside this
+      containers:
+        - name: api
+          image: registry.example.com/inference-api:1.0.0
+          ports: [{ containerPort: 8080, name: http }]
+          env:
+            - name: RUST_LOG
+              value: info
+            - name: API_KEYS
+              valueFrom:
+                secretKeyRef: { name: inference-api-keys, key: keys }
+          resources:
+            requests: { cpu: "2", memory: 2Gi }
+            limits: { memory: 2Gi }          # no CPU limit: avoids CFS throttling
+          readinessProbe:
+            httpGet: { path: /readyz, port: http }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 10
+            failureThreshold: 3
+          lifecycle:
+            preStop:
+              # Give endpoints controllers time to remove the pod from
+              # Service endpoints before SIGTERM starts the drain.
+              sleep: { seconds: 5 }
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: { drop: ["ALL"] }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: inference-api
+spec:
+  selector: { app: inference-api }
+  ports: [{ port: 80, targetPort: http }]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: inference-api
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: inference-api }
+  minReplicas: 3
+  maxReplicas: 20
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 65 }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: inference-api
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels: { app: inference-api }

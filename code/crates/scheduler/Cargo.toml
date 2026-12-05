@@ -1,0 +1,8 @@
+[package]
+name = "scheduler"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "Chapter 12: continuous batching with a paged KV-cache block allocator"
+
+[dependencies]

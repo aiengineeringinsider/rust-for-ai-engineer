@@ -1,0 +1,50 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/ownership",
+    "crates/perf",
+    "crates/concurrency",
+    "crates/inference-api",
+    "crates/pyext",
+    "crates/ml",
+    "crates/ml-burn",
+    "crates/llm",
+    "crates/rag-agent",
+    "crates/gpu",
+    "crates/scheduler",
+    "crates/streaming",
+    "crates/ops",
+    "crates/grpc",
+]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+
+[workspace.dependencies]
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tokio-stream = "0.1"
+tokio-util = "0.7"
+futures = "0.3"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+axum = "0.8"
+tower = { version = "0.5", features = ["limit", "timeout", "util"] }
+tower-http = { version = "0.7", features = ["trace", "cors", "timeout"] }
+rayon = "1"
+parking_lot = "0.13"
+dashmap = "6"
+bytes = "1"
+candle-core = "0.11"
+candle-nn = "0.11"
+candle-transformers = "0.11"
+tokenizers = "0.23"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

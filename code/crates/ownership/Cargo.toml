@@ -1,0 +1,11 @@
+[package]
+name = "ownership"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "Chapter 3: ownership, borrowing and shared model state"
+
+[dependencies]
+parking_lot.workspace = true
+tokio.workspace = true
+anyhow.workspace = true

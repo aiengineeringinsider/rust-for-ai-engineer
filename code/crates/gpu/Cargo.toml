@@ -1,0 +1,10 @@
+[package]
+name = "gpu"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "Chapter 11: CUDA kernels from Rust with cudarc (runtime-compiled with NVRTC)"
+
+[dependencies]
+anyhow.workspace = true
+cudarc = { version = "0.19", default-features = false, features = ["std", "driver", "nvrtc", "dynamic-loading", "cuda-12060"] }

@@ -1,0 +1,23 @@
+[package]
+name = "ops"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "Chapter 14: observability, secure model loading, property tests, graceful shutdown"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+metrics = "0.25"
+metrics-exporter-prometheus = { version = "0.19", default-features = false }
+sha2 = "0.11"
+hex = "0.4"
+
+[dev-dependencies]
+proptest = "1"
